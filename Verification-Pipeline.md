@@ -11,4 +11,4 @@
 - Only real Canadian legal citations are used. Every case citation is checked against CanLII before it enters the corpus.
 - Curated corpus cases are labelled `matched_content: "Landmark Case Law Database"` by `retrieveVerifiedCaseLaw`; check for that label in anything downstream.
 - The local fallback needs a fact-pattern anchor, so a corpus case with thin `facts` will rarely surface from it.
-- Weak fallback matches are dropped rather than shown.
+- If nothing clears the relevance thresholds, only a model-suggested citation that CanLII confirmed is kept. A weak landmark, landmark seed or local-fallback case is dropped rather than shown as a best guess.

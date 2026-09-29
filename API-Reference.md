@@ -8,9 +8,9 @@ All endpoints live in `api/` and share rate limiting, CORS and security headers.
 | `/api/verify` | POST | Verify up to 10 citations |
 | `/api/case-summary` | POST | Structured case summary |
 | `/api/export-pdf` | POST | Branded PDF export |
-| `/api/report-case-law` | POST | User reports on a case-law result |
+| `/api/report-case-law` | POST | Users flag a case-law result as unhelpful, with a reason and optional note |
 | `/api/user-data` | GET/POST | Cloud sync for signed-in users |
-| `/api/status` | GET | Service status |
+| `/api/status` | GET | Health check; returns `{ ok, ts }` |
 | `/api/retrieval-health` | GET | Retrieval metrics (token-protected) |
 | `/api/filter-quality` | GET | Filter dashboard (token-protected) |
 
@@ -28,4 +28,4 @@ Returns `facts`, `held`, `ratio`, `keyQuote`, `significance` and `citations` (An
 
 ## Rate limits
 
-Per-IP limits by default (AI endpoints are 5/hour). `user-data` is limited per signed-in user at 120/hour because sync fires on every bookmark and search.
+Windows are one hour. The default is 5 requests per IP per endpoint, applied to every endpoint that doesn't set its own. The analysis endpoints are plan-aware: logged-out and free users get 5 per hour, and paid plans have higher limits (billing is currently parked). `retrieval-health` allows 100 per hour. `user-data` is limited per signed-in user at 120 per hour and per IP at 300 per hour, because sync fires on every bookmark and search.
